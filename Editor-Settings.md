@@ -8,15 +8,21 @@
 ### Vim
 
 ~~~ .vim
-" Indent with 4 space(s)
+" Use `\n`
+set fileformat=unix
+
+" Use 4 spaces
+set shiftwidth=4
 set softtabstop=4
 set tabstop=4
-set shiftwidth=4
 
-" Remove EOL where possible
+" Remove `<EOL>`
 set binary
 set noeol
 set nofixeol
+
+" Remove `\r` and `<EOL>` on write
+autocmd BufWritePre * setlocal fileformat=unix
 autocmd BufWritePre * setlocal noeol
 ~~~
 
