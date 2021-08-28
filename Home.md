@@ -1,1 +1,1 @@
-Welcome to the cms wiki!
+Welcome to the Mecha CMS wiki!
