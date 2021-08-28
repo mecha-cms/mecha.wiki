@@ -24,8 +24,7 @@ set noeol
 set nofixeol
 
 " Remove `<CR>` and `<EOL>` on write
-autocmd BufWritePre * setlocal fileformat=unix
-autocmd BufWritePre * setlocal noeol
+autocmd BufWritePre * setlocal fileformat=unix noeol
 ~~~
 
 ### Visual Studio Code
