@@ -1,9 +1,11 @@
-## TL;DR
+TL;DR
 
  1. 4 `<Space>` instead of 1 `<Tab>`.
  2. No `<CR>`, only `<LF>`.
  3. No `<EOL>`.
  4. UTF-8.
+
+---
 
 ### Vim
 
@@ -30,6 +32,9 @@ autocmd BufWritePre * setlocal noeol
 
 ~~~ .json
 {
+  "editor.detectIndentation": false,
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
   "files.eol": "\n",
   "files.trimFinalNewlines": true
 }
