@@ -10,6 +10,9 @@ TL;DR
 ### Vim
 
 ~~~ .vim
+" Use UTF-8
+set encoding=utf-8
+
 " Use `<LF>`
 set fileformat=unix
 
@@ -34,6 +37,7 @@ autocmd BufWritePre * setlocal fileformat=unix noeol
   "editor.detectIndentation": false,
   "editor.insertSpaces": true,
   "editor.tabSize": 4,
+  "files.encoding": "utf8",
   "files.eol": "\n",
   "files.trimFinalNewlines": true
 }
