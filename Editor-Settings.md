@@ -1,17 +1,17 @@
 ## TL;DR
 
- 1. 4 spaces instead of 1 tab.
- 2. No `\r`, only `\n`.
- 3. No end of line.
+ 1. 4 `<Space>` instead of 1 `<Tab>`.
+ 2. No `<CR>`, only `<LF>`.
+ 3. No `<EOL>`.
  4. UTF-8.
 
 ### Vim
 
 ~~~ .vim
-" Use `\n`
+" Use `<LF>`
 set fileformat=unix
 
-" Use 4 spaces
+" Use 4 `<Space>`
 set shiftwidth=4
 set softtabstop=4
 set tabstop=4
@@ -21,7 +21,7 @@ set binary
 set noeol
 set nofixeol
 
-" Remove `\r` and `<EOL>` on write
+" Remove `<CR>` and `<EOL>` on write
 autocmd BufWritePre * setlocal fileformat=unix
 autocmd BufWritePre * setlocal noeol
 ~~~
@@ -29,4 +29,8 @@ autocmd BufWritePre * setlocal noeol
 ### Visual Studio Code
 
 ~~~ .json
+{
+  "files.eol": "\n",
+  "files.trimFinalNewlines": true
+}
 ~~~
