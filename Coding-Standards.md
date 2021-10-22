@@ -80,3 +80,63 @@ Use single quote for attribute selector value, and for non-empty string value. U
   qux: foo('bar');
 }
 ~~~
+
+### Declarations
+
+Sort declarations alphabetically, unless you want to override the previous declaration.
+
+~~~ .css
+foo {
+  bar: 1px baz #000;
+  bar-baz: 0;
+  foo: 1px;
+  qux: 1px;
+}
+~~~
+
+## HTML
+
+### Indentation
+
+Use two `<Space>`s to represent single indent.
+
+~~~ .html
+<foo>
+  <bar></bar>
+  <baz></baz>
+</foo>
+~~~
+
+### Attributes and Names
+
+Use lower-case letter, sort attributes alphabetically.
+
+~~~ .html
+<foo bar="1" baz="1" qux="1">
+~~~
+
+### Boolean Attributes
+
+Always remove values.
+
+~~~ .html
+<foo bar baz='qux'>
+~~~
+
+### Attribute&rsquo;s Value
+
+Always use double quote, even on empty value.
+
+~~~ .html
+<foo bar="" baz="1">
+~~~
+
+### Void Elements
+
+Do not add `/` before `>` in void elements.
+
+~~~ .html
+<img alt="" src="/photo.jpg">
+
+<hr>
+~~~
