@@ -1,10 +1,11 @@
 Mecha mostly contains CSS, HTML, JavaScript, JSON, PHP, and YAML files.
 
-## CSS
+CSS
+---
 
 ### Colors
 
-Always use HEX color code to declare a solid color, and RGBA color code to declare a color with opacity. Always use lower-case letters, and use the shortest color code version.
+Always use HEX color code to declare a solid color, and RGBA color code to declare a color with opacity. Always use lower-case letter, and use the shortest color code version:
 
 ~~~ .css
 foo {
@@ -16,7 +17,7 @@ foo {
 
 ### Declarations
 
-Sort declarations alphabetically, unless you want to override the previous declaration.
+Sort declarations alphabetically, unless you want to override the previous declaration:
 
 ~~~ .css
 foo {
@@ -29,7 +30,7 @@ foo {
 
 ### Fraction Values
 
-Always remove zero prefix in fractions.
+Always remove zero prefix in fractions:
 
 ~~~ .css
 foo {
@@ -40,7 +41,7 @@ foo {
 
 ### Indentation
 
-Use two `<Space>`s to represent single indent.
+Use two `<Space>`s to represent single indent:
 
 ~~~ .css
 @foo bar {
@@ -52,7 +53,7 @@ Use two `<Space>`s to represent single indent.
 
 ### Key-Value Pairs
 
-Add a `<Space>` after colon.
+Add a `<Space>` after colon:
 
 ~~~ .css
 @foo (bar: baz) {
@@ -62,9 +63,44 @@ Add a `<Space>` after colon.
 }
 ~~~
 
+### Pseudo Classes
+
+Pseudo classes don&rsquo;t have to be in alphabetical order. In common, they will be ordered like this:
+
+~~~ .css
+foo {}
+foo:focus {}
+foo:hover {}
+foo:active {}
+~~~
+
+But you can also order them like this to make sure that focus state will remain as-is when hovered:
+
+~~~ .css
+foo {}
+foo:hover {}
+foo:focus {}
+foo:active {}
+~~~
+
+Be sure to put disabled states at the end, so it will be easier to override other states:
+
+~~~ .css
+foo {}
+foo:hover {}
+foo:focus {}
+foo:active {}
+
+foo:valid {}
+foo:invalid {}
+
+foo:read-only {}
+foo:disabled {} 
+~~~
+
 ### Selectors
 
-Add a line-break after comma, sort selectors alphabetically.
+Add a line-break after comma, sort selectors alphabetically:
 
 ~~~ .css
 h1,
@@ -75,7 +111,7 @@ h5,
 h6 {}
 ~~~
 
-Use single quote for attribute selector value, and for non-empty string value. Use double quote for empty string value.
+Use single quote for attribute selector value, and for non-empty string value. Use double quote for empty string value:
 
 ~~~ .css
 [foo='bar'] {
@@ -86,7 +122,7 @@ Use single quote for attribute selector value, and for non-empty string value. U
 
 ### Semi-Colon
 
-Ensure semi-colon at the end of declaration.
+Ensure semi-colon at the end of declaration:
 
 ~~~ .css
 foo {
@@ -97,7 +133,7 @@ foo {
 
 ### Zero Values
 
-Remove unit in zero values except `0%` and `0deg`.
+Remove unit in zero values except `0%` and `0deg`:
 
 ~~~ .css
 foo {
@@ -106,11 +142,36 @@ foo {
 }
 ~~~
 
-## HTML
+HTML
+----
+
+### Attributes and Names
+
+Use lower-case letter, sort attributes alphabetically:
+
+~~~ .html
+<foo bar="1" baz="1" qux="1">
+~~~
+
+### Attribute&rsquo;s Value
+
+Always use double quote, even on empty value:
+
+~~~ .html
+<foo bar="" baz="1">
+~~~
+
+### Boolean Attributes
+
+Always remove values:
+
+~~~ .html
+<foo bar baz='qux'>
+~~~
 
 ### Indentation
 
-Use two `<Space>`s to represent single indent.
+Use two `<Space>`s to represent single indent:
 
 ~~~ .html
 <foo>
@@ -119,36 +180,52 @@ Use two `<Space>`s to represent single indent.
 </foo>
 ~~~
 
-### Attributes and Names
-
-Use lower-case letter, sort attributes alphabetically.
-
-~~~ .html
-<foo bar="1" baz="1" qux="1">
-~~~
-
-### Boolean Attributes
-
-Always remove values.
-
-~~~ .html
-<foo bar baz='qux'>
-~~~
-
-### Attribute&rsquo;s Value
-
-Always use double quote, even on empty value.
-
-~~~ .html
-<foo bar="" baz="1">
-~~~
-
 ### Void Elements
 
-Do not add `/` before `>` in void elements.
+Do not add `/` before `>` in void elements:
 
 ~~~ .html
 <img alt="" src="/photo.jpg">
 
 <hr>
+~~~
+
+JavaScript
+----------
+
+### Indentation
+
+Use four `<Space>`s to represent single indent:
+
+~~~ .js
+function foo(bar = 'baz') {
+    return bar ?? 'qux';
+}
+~~~
+
+### Variables
+
+Join multiple variables, unless its indentation looks ugly such as when used with `const`. Sort them aplhabetically where possible:
+
+~~~ .js
+let bar = 1,
+    baz = 2,
+    foo = 3;
+
+const bar = 1;
+const baz = 2;
+const foo = 3;
+~~~
+
+PHP
+---
+
+### Indentation
+
+Use four `<Space>`s to represent single indent:
+
+~~~ .js
+function foo(string $bar = 'baz') {
+    return $bar ?? 'qux';
+}
 ~~~
