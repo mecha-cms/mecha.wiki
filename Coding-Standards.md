@@ -193,6 +193,14 @@ Do not add `/` before `>` in void elements:
 JavaScript
 ----------
 
+### Comparisons
+
+Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) style comparison for equal/not-equal comparison to quickly detect typos:
+
+~~~ .js
+if (-1 !== foo.indexOf(bar)) {}
+~~~
+
 ### Indentation
 
 Use four `<Space>`s to represent single indent:
@@ -219,6 +227,14 @@ const foo = 3;
 
 PHP
 ---
+
+### Comparisons
+
+Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) style comparison for equal/not-equal comparison to quickly detect typos:
+
+~~~ .js
+if (false !== strpos($foo, $bar)) {}
+~~~
 
 ### Indentation
 
