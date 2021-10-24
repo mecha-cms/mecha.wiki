@@ -389,7 +389,7 @@ Use single quote for non-empty string or for string that contains `"` character,
 "'asdf\"s'"
 ~~~
 
-Always store _HEREDOC_ string in a variable to overcome our home-made PHP minifier.
+Always store _HEREDOC_ string in a variable to overcome [our first home-made PHP minifier bug](https://github.com/mecha-cms/x.minify/issues/1).
 
 ~~~ .php
 // :(
