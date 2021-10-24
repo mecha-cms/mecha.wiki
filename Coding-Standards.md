@@ -9,9 +9,9 @@ Always use HEX color code to declare a solid color, and RGBA color code to decla
 
 ~~~ .css
 .button {
-  color: #def;
   background-color: #b4d455;
   border-color: rgba(255, 255, 0, .5);
+  color: #def;
 }
 ~~~
 
