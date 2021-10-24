@@ -244,15 +244,22 @@ PHP
 
 Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
 
-~~~ .js
+~~~ .php
 if (false !== strpos($foo, $bar)) {}
 ~~~
+
+### Functions
+
+ - Use `is_dir` or `is_file` instead of `file_exists`.
+ - If you just want to check whether a path does exist, use `stream_resolve_include_path` instead of `file_exists`.
+ - Use `strtr` instead of `str_replace`.
+ - If you know that a path exists, use `stream_resolve_include_path` to normalize the path instead of `realpath`.
 
 ### Indentation
 
 Use four `<Space>`s to represent single indent:
 
-~~~ .js
+~~~ .php
 function foo(string $bar = 'baz') {
     return $bar ?? 'qux';
 }
@@ -262,7 +269,7 @@ function foo(string $bar = 'baz') {
 
 Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
 
-~~~ .js
+~~~ .php
 'asdf'
 "asdf's"
 ""
