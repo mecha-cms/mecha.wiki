@@ -294,6 +294,9 @@ If you just want to check whether a path does exist, use `stream_resolve_include
 
 ~~~ .php
 // :(
+if (file_exists($path)) {}
+
+// :(
 if (is_dir($path) || is_file($path)) {}
 
 // :)
