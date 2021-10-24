@@ -251,6 +251,7 @@ class Foo extends A, B, C {
   public function let() {}
   public function set() {}
   public function __construct() {}
+  public static function __callStatic() {}
 }
 ~~~
 
@@ -268,6 +269,7 @@ if (false !== strpos($foo, $bar)) {}
  - If you just want to check whether a path does exist, use `stream_resolve_include_path` instead of `file_exists`.
  - Use `strtr` instead of `str_replace`.
  - If you know that a path exists, use `stream_resolve_include_path` to normalize the path instead of `realpath`.
+ - If you just want to escape/un-escape HTML, use `htmlspecialchars` and `htmlspecialchars_decode` instead of `htmlentities`.
 
 ### Indentation
 
