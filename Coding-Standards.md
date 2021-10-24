@@ -280,11 +280,72 @@ if (false !== strpos($foo, $bar)) {}
 
 ### Functions
 
- - Use `is_dir` or `is_file` instead of `file_exists`.
- - If you just want to check whether a path does exist, use `stream_resolve_include_path` instead of `file_exists`.
- - Use `strtr` instead of `str_replace`.
- - If you know that a path exists, use `stream_resolve_include_path` to normalize the path instead of `realpath`.
- - If you just want to escape/un-escape HTML, use `htmlspecialchars` and `htmlspecialchars_decode` instead of `htmlentities`.
+Use `is_dir` or `is_file` instead of `file_exists`:
+
+~~~ .php
+// :(
+if (file_exists($path)) {}
+
+// :)
+if (is_file($path)) {}
+~~~
+
+If you just want to check whether a path does exist, use `stream_resolve_include_path` instead of `file_exists`:
+
+~~~ .php
+// :(
+if (is_dir($path) || is_file($path)) {}
+
+// :)
+if (stream_resolve_include_path($path)) {}
+~~~
+
+Use `strtr` instead of `str_replace`:
+
+~~~ .php
+// :(
+echo str_replace('a', 'b', $value);
+echo str_replace('a', "", $value);
+echo str_replace(['a', 'b'], ['c', 'd'], $value);
+echo str_replace(['aa', 'bb'], ["", ""], $value);
+
+// :)
+echo strtr($value, 'a', 'b');
+echo strtr($value, ['a' => ""]);
+echo strtr($value, 'ab', 'cd');
+echo strtr($value, [
+    'aa' => "",
+    'bb' => ""
+]);
+~~~
+
+If you know that a path exists, use `stream_resolve_include_path` to normalize the path instead of `realpath`:
+
+~~~ .php
+$path = stream_resolve_include_path($path);
+~~~
+
+If you just want to escape/un-escape HTML, use `htmlspecialchars` and `htmlspecialchars_decode` instead of `htmlentities`:
+
+~~~ .php
+// :(
+echo '<input value="' . htmlentities($value) . '">';
+
+// :)
+echo '<input value="' . htmlspecialchars($value) . '">';
+~~~
+
+Prefers static anonymous function if `$this` context is not used:
+
+~~~ .php
+$every = static function(array $tokens, callable $fn) {
+    foreach ($tokens as &$token) {
+        $token = $fn($token);
+    }
+    unset($token);
+    return $tokens;
+};
+~~~
 
 ### Indentation
 
