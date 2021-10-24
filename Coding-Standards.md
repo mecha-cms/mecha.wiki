@@ -210,6 +210,21 @@ function foo(bar = 'baz') {
 }
 ~~~
 
+### Operators
+
+Always add a `<Space>` around operators:
+
+~~~ .js
+let value = a + b * (1 / (c - 2));
+~~~
+
+~~~ .js
+let value = a + 'asdf' + b;
+
+value += 'asdf';
+value += 'asdf';
+~~~
+
 ### Strings
 
 Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
@@ -279,6 +294,21 @@ Use four `<Space>`s to represent single indent:
 function foo(string $bar = 'baz') {
     return $bar ?? 'qux';
 }
+~~~
+
+### Operators
+
+Always add a `<Space>` around operators:
+
+~~~ .php
+$value = $a + $b * (1 / ($c - 2));
+~~~
+
+~~~ .php
+$value = $a . 'asdf' . $b;
+
+$value .= 'asdf';
+$value .= 'asdf';
 ~~~
 
 ### Strings
