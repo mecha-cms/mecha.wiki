@@ -260,7 +260,7 @@ PHP
 Order constants, methods and properties alphabetically, including the visibility state:
 
 ~~~ .php
-class Foo extends A, B, C {
+class Foo implements A, B, C {
   private function _internal() {}
   public function get() {}
   public function let() {}
