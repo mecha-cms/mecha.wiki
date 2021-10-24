@@ -388,3 +388,19 @@ Use single quote for non-empty string or for string that contains `"` character,
 "'asdf'"
 "'asdf\"s'"
 ~~~
+
+Always store _HEREDOC_ string in a variable to overcome our home-made PHP minifier.
+
+~~~ .php
+// :(
+echo implode("\n", ['<b></b>', <<<HTML
+  <div></div>
+HTML
+]);
+
+// :)
+$content = <<<HTML
+  <div></div>
+HTML;
+echo implode("\n", ['<b></b>', $content]);
+~~~
