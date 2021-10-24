@@ -261,12 +261,12 @@ Order constants, methods and properties alphabetically, including the visibility
 
 ~~~ .php
 class Foo implements A, B, C {
-  private function _internal() {}
-  public function get() {}
-  public function let() {}
-  public function set() {}
-  public function __construct() {}
-  public static function __callStatic() {}
+    private function _internal() {}
+    public function get() {}
+    public function let() {}
+    public function set() {}
+    public function __construct() {}
+    public static function __callStatic() {}
 }
 ~~~
 
