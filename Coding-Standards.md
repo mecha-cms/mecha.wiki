@@ -8,10 +8,10 @@ CSS
 Always use HEX color code to declare a solid color, and RGBA color code to declare a color with opacity. Always use lower-case letter, and use the shortest color code version:
 
 ~~~ .css
-foo {
-  bar: #b4d455;
-  baz: #def;
-  qux: rgba(255, 255, 0, .5);
+.button {
+  color: #def;
+  background-color: #b4d455;
+  border-color: rgba(255, 255, 0, .5);
 }
 ~~~
 
@@ -20,11 +20,11 @@ foo {
 Sort declarations alphabetically, unless you want to override the previous declaration:
 
 ~~~ .css
-foo {
-  bar: 1px baz #000;
-  bar-baz: 0;
-  foo: 1px;
-  qux: 1px;
+.button {
+  border: 1px solid #000;
+  border-top-width: 0;
+  margin-left: 1px;
+  margin-right: 1px;
 }
 ~~~
 
@@ -33,9 +33,9 @@ foo {
 Always remove zero prefix in fractions:
 
 ~~~ .css
-foo {
-  bar: .25em .5em;
-  baz: 1.25em;
+.button {
+  margin: 1.25em;
+  padding: .25em .5em;
 }
 ~~~
 
@@ -44,9 +44,9 @@ foo {
 Use two `<Space>`s to represent single indent:
 
 ~~~ .css
-@foo bar {
-  foo {
-    bar: 1px;
+@media print {
+  .hidden-print {
+    display: none;
   }
 }
 ~~~
@@ -56,9 +56,9 @@ Use two `<Space>`s to represent single indent:
 Add a `<Space>` after colon:
 
 ~~~ .css
-@foo (bar: baz) {
-  foo {
-    bar: baz;
+@media (max-width: 1024px) {
+  body {
+    font-size: 80%;
   }
 }
 ~~~
@@ -68,34 +68,34 @@ Add a `<Space>` after colon:
 Pseudo classes don&rsquo;t have to be in alphabetical order. In common, they will be ordered like this:
 
 ~~~ .css
-foo {}
-foo:focus {}
-foo:hover {}
-foo:active {}
+.button {}
+.button:focus {}
+.button:hover {}
+.button:active {}
 ~~~
 
 But you can also order them like this to make sure that focus state will remain as-is when hovered:
 
 ~~~ .css
-foo {}
-foo:hover {}
-foo:focus {}
-foo:active {}
+.button {}
+.button:hover {}
+.button:focus {}
+.button:active {}
 ~~~
 
 Be sure to put disabled states at the end, so it will be easier to override other states:
 
 ~~~ .css
-foo {}
-foo:hover {}
-foo:focus {}
-foo:active {}
+.input {}
+.input:hover {}
+.input:focus {}
+.input:active {}
 
-foo:valid {}
-foo:invalid {}
+.input:valid {}
+.input:invalid {}
 
-foo:read-only {}
-foo:disabled {} 
+.input:read-only {}
+.input:disabled {} 
 ~~~
 
 ### Selectors
@@ -114,9 +114,9 @@ h6 {}
 Use single quote for attribute selector value, and for non-empty string value. Use double quote for empty string value:
 
 ~~~ .css
-[foo='bar'] {
-  baz: "";
-  qux: foo('bar');
+[rel='nofollow']::before {
+  background-image: url('./image.jpg');
+  content: "";
 }
 ~~~
 
@@ -125,9 +125,9 @@ Use single quote for attribute selector value, and for non-empty string value. U
 Ensure semi-colon at the end of declaration:
 
 ~~~ .css
-foo {
-  bar: 1px;
-  baz: 1px;
+body {
+  margin-bottom: 1px;
+  margin-top: 1px;
 }
 ~~~
 
@@ -136,9 +136,9 @@ foo {
 Remove unit in zero values except `0%` and `0deg`:
 
 ~~~ .css
-foo {
-  bar: 0 0 1px 1px;
-  baz: 0%;
+body {
+  margin: 0 0 1px 1px;
+  margin-top: 0%;
 }
 ~~~
 
@@ -150,7 +150,7 @@ HTML
 Use lower-case letter, sort attributes alphabetically:
 
 ~~~ .html
-<foo bar="1" baz="1" qux="1">
+<input class="input" id="input:0" type="text">
 ~~~
 
 ### Attribute&rsquo;s Value
@@ -158,7 +158,7 @@ Use lower-case letter, sort attributes alphabetically:
 Always use double quote, even on empty value:
 
 ~~~ .html
-<foo bar="" baz="1">
+<img alt="" src="./image.jpg">
 ~~~
 
 ### Boolean Attributes
@@ -166,7 +166,7 @@ Always use double quote, even on empty value:
 Always remove values:
 
 ~~~ .html
-<foo bar baz='qux'>
+<button disabled type="submit">
 ~~~
 
 ### Indentation
@@ -174,10 +174,10 @@ Always remove values:
 Use two `<Space>`s to represent single indent:
 
 ~~~ .html
-<foo>
-  <bar></bar>
-  <baz></baz>
-</foo>
+<ul>
+  <li></li>
+  <li></li>
+</ul>
 ~~~
 
 ### Void Elements
@@ -186,7 +186,6 @@ Do not add `/` before `>` in void elements:
 
 ~~~ .html
 <img alt="" src="/photo.jpg">
-
 <hr>
 ~~~
 
@@ -195,10 +194,10 @@ JavaScript
 
 ### Comparisons
 
-Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) style comparison for equal/not-equal comparison to quickly detect typos:
+Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
 
 ~~~ .js
-if (-1 !== foo.indexOf(bar)) {}
+if (-1 !== pairs.indexOf(pair)) {}
 ~~~
 
 ### Indentation
@@ -211,18 +210,31 @@ function foo(bar = 'baz') {
 }
 ~~~
 
+### Strings
+
+Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
+
+~~~ .js
+'asdf'
+"asdf's"
+""
+'"asdf"'
+'"asdf\'s"'
+"'asdf'"
+"'asdf\"s'"
+~~~
+
 ### Variables
 
-Join multiple variables, unless its indentation looks ugly such as when used with `const`. Sort them aplhabetically where possible:
+Join multiple variables, unless its indentation looks ugly such as when used with `const`, or when using single name variable. Sort them aplhabetically where possible:
 
 ~~~ .js
 let bar = 1,
     baz = 2,
-    foo = 3;
+    x, y, z;
 
 const bar = 1;
 const baz = 2;
-const foo = 3;
 ~~~
 
 PHP
@@ -230,7 +242,7 @@ PHP
 
 ### Comparisons
 
-Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) style comparison for equal/not-equal comparison to quickly detect typos:
+Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
 
 ~~~ .js
 if (false !== strpos($foo, $bar)) {}
@@ -244,4 +256,18 @@ Use four `<Space>`s to represent single indent:
 function foo(string $bar = 'baz') {
     return $bar ?? 'qux';
 }
+~~~
+
+### Strings
+
+Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
+
+~~~ .js
+'asdf'
+"asdf's"
+""
+'"asdf"'
+'"asdf\'s"'
+"'asdf'"
+"'asdf\"s'"
 ~~~
