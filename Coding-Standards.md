@@ -240,6 +240,20 @@ const baz = 2;
 PHP
 ---
 
+### Classes
+
+Order constants, methods and properties alphabetically, including the visibility state:
+
+~~~ .php
+class Foo extends A, B, C {
+  private function _internal() {}
+  public function get() {}
+  public function let() {}
+  public function set() {}
+  public function __construct() {}
+}
+~~~
+
 ### Comparisons
 
 Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
