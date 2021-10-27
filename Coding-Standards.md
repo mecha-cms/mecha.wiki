@@ -439,7 +439,7 @@ if (empty($name)) {}
 if ("" !== trim($name)) {}
 
 // :)
-// You don't have to use `empty()` to detect empty array. This should be enough!
+// You don’t have to use `empty()` to detect empty array. This should be enough!
 if (!$array) {}
 ~~~
 
@@ -523,3 +523,5 @@ Combine all variables with the same predefined value into one line. Sort them al
 ~~~ .php
 $current = $next = $prev = "";
 ~~~
+
+_To be continued&hellip;_ 🧠
