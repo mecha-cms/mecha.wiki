@@ -161,7 +161,7 @@ Always use double quote, even on empty value:
 <img alt="" src="./image.jpg">
 ~~~
 
-Exception for attributes contains JSON or JavaScript commands:
+Exception for attribute that contains JSON or JavaScript commands:
 
 ~~~ .js
 <div class="gallery" data-state='{"caption":true,"overlay":true}'></div>
