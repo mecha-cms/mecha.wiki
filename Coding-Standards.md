@@ -200,6 +200,14 @@ Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-
 if (-1 !== pairs.indexOf(pair)) {}
 ~~~
 
+### Increment/Decrement
+
+Prefers pre-increment/decrement over post-increment/decrement; always cache the data length before iteration using `for` loop:
+
+~~~ .js
+for (let i = 0, j = data.length; i < j; ++i) {}
+~~~
+
 ### Indentation
 
 Use four `<Space>`s to represent single indent:
@@ -341,14 +349,23 @@ echo '<input value="' . htmlspecialchars($value) . '">';
 Prefers static anonymous function if `$this` context is not used:
 
 ~~~ .php
-$every = static function(array $tokens, callable $fn) {
-    foreach ($tokens as &$token) {
-        $token = $fn($token);
+$map = static function(array $array, callable $fn) {
+    foreach ($array as &$v) {
+        $v = $fn($v);
     }
-    unset($token);
-    return $tokens;
+    unset($v);
+    return $array;
 };
 ~~~
+
+### Increment/Decrement
+
+Prefers pre-increment/decrement over post-increment/decrement; always cache the data length before iteration using `for` loop:
+
+~~~ .js
+for ($i = 0, $j = count($data); $i < $j; ++$i) {}
+~~~
+
 
 ### Indentation
 
