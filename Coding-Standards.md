@@ -3,7 +3,7 @@ Mecha mostly contains CSS, HTML, JavaScript, JSON, PHP, and YAML files.
 CSS
 ---
 
-### Colors
+### Color
 
 Always use HEX color code to declare a solid color, and RGBA color code to declare a color with opacity. Always use lower-case letter, and use the shortest color code version:
 
@@ -15,7 +15,7 @@ Always use HEX color code to declare a solid color, and RGBA color code to decla
 }
 ~~~
 
-### Declarations
+### Declaration
 
 Sort declarations alphabetically, unless you want to override the previous declaration:
 
@@ -28,7 +28,7 @@ Sort declarations alphabetically, unless you want to override the previous decla
 }
 ~~~
 
-### Fraction Values
+### Fraction Value
 
 Always remove zero prefix in fractions:
 
@@ -63,7 +63,7 @@ Add a `<Space>` after colon:
 }
 ~~~
 
-### Pseudo Classes
+### Pseudo Class
 
 Pseudo classes don&rsquo;t have to be in alphabetical order. In common, they will be ordered like this:
 
@@ -98,7 +98,7 @@ Be sure to put disabled states at the end, so it will be easier to override othe
 .input:disabled {} 
 ~~~
 
-### Selectors
+### Selector
 
 Add a line-break after comma, sort selectors alphabetically:
 
@@ -131,7 +131,7 @@ body {
 }
 ~~~
 
-### Zero Values
+### Zero Value
 
 Remove unit in zero values except `0%` and `0deg`:
 
@@ -145,12 +145,12 @@ body {
 HTML
 ----
 
-### Attributes and Names
+### Attribute and Name
 
 Use lower-case letter, sort attributes alphabetically:
 
 ~~~ .html
-<input class="input" id="input:0" type="text">
+<input class="input" id="input-0" name="input-0" type="text">
 ~~~
 
 ### Attribute&rsquo;s Value
@@ -161,7 +161,13 @@ Always use double quote, even on empty value:
 <img alt="" src="./image.jpg">
 ~~~
 
-### Boolean Attributes
+Exception for attributes contains JSON or JavaScript commands:
+
+~~~ .js
+<div class="gallery" data-state='{"caption":true,"overlay":true}'></div>
+~~~
+
+### Boolean Attribute
 
 Always remove values:
 
@@ -180,7 +186,7 @@ Use two `<Space>`s to represent single indent:
 </ul>
 ~~~
 
-### Void Elements
+### Void Element
 
 Do not add `/` before `>` in void elements:
 
@@ -192,7 +198,7 @@ Do not add `/` before `>` in void elements:
 JavaScript
 ----------
 
-### Comparisons
+### Comparison
 
 Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
 
@@ -200,11 +206,29 @@ Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-
 if (-1 !== pairs.indexOf(pair)) {}
 ~~~
 
+### Function
+
+Use `parseFloat()` and `parseInt()` sparingly, simply prefix your variable with a `+` sign if you know that the value will always be a valid number:
+
+~~~ .js
+const value = input.value;
+
+// :(
+console.log(parseFloat(value));
+
+// :)
+console.log(+value);
+~~~
+
 ### Increment/Decrement
 
 Prefers pre-increment/decrement over post-increment/decrement; always cache the data length before iteration using `for` loop:
 
 ~~~ .js
+// :(
+for (let i = 0, j = data.length; i < j; i++) {}
+
+// :)
 for (let i = 0, j = data.length; i < j; ++i) {}
 ~~~
 
@@ -218,7 +242,7 @@ function foo(bar = 'baz') {
 }
 ~~~
 
-### Operators
+### Operator
 
 Always add a `<Space>` around operators:
 
@@ -233,7 +257,7 @@ value += 'asdf';
 value += 'asdf';
 ~~~
 
-### Strings
+### String
 
 Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
 
@@ -247,9 +271,11 @@ Use single quote for non-empty string or for string that contains `"` character,
 "'asdf\"s'"
 ~~~
 
-### Variables
+Only use backtick-style string for templating. E.g. to write a block of CSS and HTML snippet in a JavaScript file.
 
-Join multiple variables, unless its indentation looks ugly such as when used with `const`, or when using single name variable. Sort them aplhabetically where possible:
+### Variable
+
+Join multiple variables, unless its indentation looks ugly such as when used with `const`, or when making undefined variables. Sort them aplhabetically where possible:
 
 ~~~ .js
 let bar = 1,
@@ -263,7 +289,7 @@ const baz = 2;
 PHP
 ---
 
-### Classes
+### Class
 
 Order constants, methods and properties alphabetically, including the visibility state:
 
@@ -278,7 +304,7 @@ class Foo implements A, B, C {
 }
 ~~~
 
-### Comparisons
+### Comparison
 
 Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
 
@@ -286,7 +312,7 @@ Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-
 if (false !== strpos($foo, $bar)) {}
 ~~~
 
-### Functions
+### Function
 
 Use `is_dir` or `is_file` instead of `file_exists`:
 
@@ -358,14 +384,24 @@ $map = static function(array $array, callable $fn) {
 };
 ~~~
 
+Do not use `count()` to detect empty array, and `strlen()` to detect empty string. These should be enough:
+
+~~~ .php
+if (!$array) {}
+if ("" === $string) {}
+~~~
+
 ### Increment/Decrement
 
 Prefers pre-increment/decrement over post-increment/decrement; always cache the data length before iteration using `for` loop:
 
-~~~ .js
+~~~ .php
+// :)
+for ($i = 0, $j = count($data); $i < $j; $i++) {}
+
+// :)
 for ($i = 0, $j = count($data); $i < $j; ++$i) {}
 ~~~
-
 
 ### Indentation
 
@@ -377,7 +413,39 @@ function foo(string $bar = 'baz') {
 }
 ~~~
 
-### Operators
+### Language Construct
+
+Use `isset()` sparingly:
+
+~~~ .php
+// :(
+echo '<' . $m[1] . (isset($m[2]) ? $m[2] : "") . '>';
+
+// :)
+echo '<' . $m[1] . ($m[2] ?? "") . '>';
+~~~
+
+Do not use `empty()` to detect empty string. Use `empty()` as a shortcut for `!(isset($var) && $var)`:
+
+~~~ .php
+$name = $_POST['name'] ?? "";
+
+// :(
+// If `$name` contains `0` string, this will return `true`
+if (empty($name)) {}
+
+// :)
+// Use `trim()` as a guard, since a single space is not considered empty
+if ("" !== trim($name)) {}
+
+// :)
+// You don't have to use `empty()` to detect empty array. This should be enough!
+if (!$array) {}
+~~~
+
+Use `empty()` and `isset()` only to detect undefined variable as a whole.
+
+### Operator
 
 Always add a `<Space>` around operators:
 
@@ -392,7 +460,31 @@ $value .= 'asdf';
 $value .= 'asdf';
 ~~~
 
-### Strings
+### Output
+
+Use `echo` or not at all. Always add a semi-colon at the end of declaration, even if you are using the `<?=` syntax:
+
+~~~ .php
+<h1>
+  <?php
+
+  $title  = do_task(1);
+  $title .= do_task(2);
+  $title .= do_task(3);
+
+  echo $title;
+
+  ?>
+</h1>
+~~~
+
+~~~ .php
+<h1>
+  <?= $title; ?>
+</h1>
+~~~
+
+### String
 
 Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
 
@@ -406,7 +498,9 @@ Use single quote for non-empty string or for string that contains `"` character,
 "'asdf\"s'"
 ~~~
 
-Always store _HEREDOC_ string in a variable to overcome [our first home-made PHP minifier bug](https://github.com/mecha-cms/x.minify/issues/1).
+Only use HEREDOC-style string for templating. E.g. to write a block of CSS and HTML snippet in a PHP region.
+
+Always store HEREDOC string in a variable to overcome [our first home-made PHP minifier bug](https://github.com/mecha-cms/x.minify/issues/1).
 
 ~~~ .php
 // :(
@@ -420,4 +514,12 @@ $content = <<<HTML
   <div></div>
 HTML;
 echo implode("\n", ['<b></b>', $content]);
+~~~
+
+### Variable
+
+Combine all variables with the same predefined value into one line. Sort them alphabetically:
+
+~~~ .php
+$current = $next = $prev = "";
 ~~~
