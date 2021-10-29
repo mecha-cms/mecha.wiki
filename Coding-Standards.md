@@ -111,9 +111,11 @@ h5,
 h6 {}
 ~~~
 
-Use single quote for attribute selector value, and for non-empty string value. Use double quote for empty string value:
+Use single quote for attribute selector value, and for non-empty string value. Use double quote for empty string value (except for `@charset` rule value that must be using double quote):
 
 ~~~ .css
+@charset "utf-8";
+@import url('./style.css');
 [rel='nofollow']::before {
   background-image: url('./image.jpg');
   content: "";
