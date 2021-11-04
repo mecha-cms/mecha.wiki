@@ -332,7 +332,7 @@ If you just want to check whether a path does exist, use `stream_resolve_include
 // :(
 if (file_exists($path)) {}
 
-// :(
+// :\
 if (is_dir($path) || is_file($path)) {}
 
 // :)
@@ -398,7 +398,7 @@ if ("" === $string) {}
 Prefers pre-increment/decrement over post-increment/decrement; always cache the data length before iteration using `for` loop:
 
 ~~~ .php
-// :)
+// :(
 for ($i = 0, $j = count($data); $i < $j; $i++) {}
 
 // :)
@@ -437,7 +437,7 @@ $name = $_POST['name'] ?? "";
 if (empty($name)) {}
 
 // :)
-// Use `trim()` as a guard, since a single space is not considered empty
+// Use `trim()` as a guard, since even a single space is not considered empty
 if ("" !== trim($name)) {}
 
 // :)
