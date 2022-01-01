@@ -5,6 +5,8 @@ TL;DR
  3. No `<EOL>`.
  4. UTF-8.
 
+The recommended line width is 120. But this is just to tidy up the comment paragraph. If your code line turns out to be more than that long then that&rsquo;s okay.
+
 ---
 
 ### Vim
