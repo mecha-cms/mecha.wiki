@@ -447,6 +447,46 @@ if (!$array) {}
 
 Use `empty()` and `isset()` only to detect undefined variable as a whole.
 
+### Markup
+
+Always think of PHP statements as other kind of HTML markup. They should get the same indentation treatment as the surrounding HTML markup.
+
+~~~ php
+<!-- :( -->
+<h1>
+  <a href="<?= $link; ?>"><?= $title; ?></a>
+</h1>
+
+<!-- :) -->
+<h1>
+  <a href="<?= $link; ?>">
+    <?= $title; ?>
+  </a>
+</h1>
+~~~
+
+~~~ php
+<!-- :( -->
+<?php foreach ($pages as $page): ?>
+<article>
+  <h2><?= $page->title; ?></h2>
+  <div><?= $page->content; ?></div>
+</article>
+<?php endforeach; ?>
+
+<!-- :) -->
+<?php foreach ($pages as $page): ?>
+  <article>
+    <h2>
+      <?= $page->title; ?>
+    </h2>
+    <div>
+      <?= $page->content; ?>
+    </div>
+  </article>
+<?php endforeach; ?>
+~~~
+
 ### Operator
 
 Always add a `<Space>` around operators:
