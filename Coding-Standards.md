@@ -7,7 +7,7 @@ CSS
 
 Always use HEX color code to declare a solid color, and RGBA color code to declare a color with opacity. Always use lower-case letter, and use the shortest color code version:
 
-~~~ .css
+~~~ css
 button {
   background-color: #b4d455;
   border-color: rgba(255, 255, 0, .5);
@@ -19,7 +19,7 @@ button {
 
 Sort declarations alphabetically, unless you want to override the previous declaration:
 
-~~~ .css
+~~~ css
 button {
   border: 1px solid #000;
   border-top-width: 0;
@@ -32,7 +32,7 @@ button {
 
 Always remove zero prefix in fractions:
 
-~~~ .css
+~~~ css
 button {
   margin: 1.25em;
   padding: .25em .5em;
@@ -43,7 +43,7 @@ button {
 
 Use two `<Space>`s to represent single indent:
 
-~~~ .css
+~~~ css
 @media print {
   .hidden-print {
     display: none;
@@ -55,7 +55,7 @@ Use two `<Space>`s to represent single indent:
 
 Add a `<Space>` after colon:
 
-~~~ .css
+~~~ css
 @media (max-width: 1024px) {
   body {
     font-size: 80%;
@@ -67,7 +67,7 @@ Add a `<Space>` after colon:
 
 Pseudo classes don&rsquo;t have to be in alphabetical order. In common, they will be ordered like this:
 
-~~~ .css
+~~~ css
 button {}
 button:focus {}
 button:hover {}
@@ -76,7 +76,7 @@ button:active {}
 
 But you can also order them like this to make sure that focus state will remain as-is when hovered:
 
-~~~ .css
+~~~ css
 button {}
 button:hover {}
 button:focus {}
@@ -85,7 +85,7 @@ button:active {}
 
 Be sure to put disabled states at the end, so it will be easier to override other states:
 
-~~~ .css
+~~~ css
 input {}
 input:hover {}
 input:focus {}
@@ -102,7 +102,7 @@ input:disabled {}
 
 Add a line-break after comma, sort selectors alphabetically:
 
-~~~ .css
+~~~ css
 h1,
 h2,
 h3,
@@ -113,7 +113,7 @@ h6 {}
 
 Use single quote for attribute selector value, and for non-empty string value. Use double quote for empty string value (except for `@charset` rule value that must be using double quote):
 
-~~~ .css
+~~~ css
 @charset "utf-8";
 @import url('./style.css');
 [rel='nofollow']::before {
@@ -126,7 +126,7 @@ Use single quote for attribute selector value, and for non-empty string value. U
 
 Ensure semi-colon at the end of declaration:
 
-~~~ .css
+~~~ css
 body {
   margin-bottom: 1px;
   margin-top: 1px;
@@ -137,7 +137,7 @@ body {
 
 Remove unit in zero values except `0%` and `0deg`:
 
-~~~ .css
+~~~ css
 body {
   margin: 0 0 1px 1px;
   margin-top: 0%;
@@ -151,7 +151,7 @@ HTML
 
 Use lower-case letter, sort attributes alphabetically:
 
-~~~ .html
+~~~ html
 <input class="input" id="input-0" name="input-0" type="text">
 ~~~
 
@@ -159,13 +159,13 @@ Use lower-case letter, sort attributes alphabetically:
 
 Always use double quote, even on empty value:
 
-~~~ .html
+~~~ html
 <img alt="" src="./image.jpg">
 ~~~
 
 Exception for attribute that contains JSON or JavaScript commands:
 
-~~~ .js
+~~~ js
 <div class="gallery" data-state='{"caption":true,"overlay":true}'></div>
 ~~~
 
@@ -173,7 +173,7 @@ Exception for attribute that contains JSON or JavaScript commands:
 
 Always remove values:
 
-~~~ .html
+~~~ html
 <button disabled type="submit">
 ~~~
 
@@ -181,7 +181,7 @@ Always remove values:
 
 Use two `<Space>`s to represent single indent:
 
-~~~ .html
+~~~ html
 <ul>
   <li></li>
   <li></li>
@@ -192,7 +192,7 @@ Use two `<Space>`s to represent single indent:
 
 Do not add `/` before `>` in void elements:
 
-~~~ .html
+~~~ html
 <img alt="" src="/photo.jpg">
 <hr>
 ~~~
@@ -204,7 +204,7 @@ JavaScript
 
 Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
 
-~~~ .js
+~~~ js
 if (-1 !== pairs.indexOf(pair)) {}
 ~~~
 
@@ -212,7 +212,7 @@ if (-1 !== pairs.indexOf(pair)) {}
 
 Use `parseFloat()` and `parseInt()` sparingly, simply prefix your variable with a `+` sign if you know that the value will always be a valid number:
 
-~~~ .js
+~~~ js
 const value = input.value;
 
 // :(
@@ -226,7 +226,7 @@ console.log(+value);
 
 Prefers pre-increment/decrement over post-increment/decrement; always cache the data length before iteration using `for` loop:
 
-~~~ .js
+~~~ js
 // :(
 for (let i = 0, j = data.length; i < j; i++) {}
 
@@ -238,7 +238,7 @@ for (let i = 0, j = data.length; i < j; ++i) {}
 
 Use four `<Space>`s to represent single indent:
 
-~~~ .js
+~~~ js
 function foo(bar = 'baz') {
     return bar ?? 'qux';
 }
@@ -248,11 +248,11 @@ function foo(bar = 'baz') {
 
 Always add a `<Space>` around operators:
 
-~~~ .js
+~~~ js
 let value = a + b * (1 / (c - 2));
 ~~~
 
-~~~ .js
+~~~ js
 let value = a + 'asdf' + b;
 
 value += 'asdf';
@@ -263,7 +263,7 @@ value += 'asdf';
 
 Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
 
-~~~ .js
+~~~ js
 'asdf'
 "asdf's"
 ""
@@ -279,7 +279,7 @@ Only use backtick-style string for templating. E.g. to write a block of CSS and 
 
 Join multiple variables, unless its indentation looks ugly such as when used with `const`, or when making undefined variables. Sort them aplhabetically where possible:
 
-~~~ .js
+~~~ js
 let bar = 1,
     baz = 2,
     x, y, z;
@@ -295,7 +295,7 @@ PHP
 
 Order constants, methods and properties alphabetically, including the visibility state:
 
-~~~ .php
+~~~ php
 class Foo implements A, B, C {
     private function _internal() {}
     public function get() {}
@@ -310,7 +310,7 @@ class Foo implements A, B, C {
 
 Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
 
-~~~ .php
+~~~ php
 if (false !== strpos($foo, $bar)) {}
 ~~~
 
@@ -318,7 +318,7 @@ if (false !== strpos($foo, $bar)) {}
 
 Use `is_dir` or `is_file` instead of `file_exists`:
 
-~~~ .php
+~~~ php
 // :(
 if (file_exists($path)) {}
 
@@ -328,7 +328,7 @@ if (is_file($path)) {}
 
 If you just want to check whether a path does exist, use `stream_resolve_include_path` instead of `file_exists`:
 
-~~~ .php
+~~~ php
 // :(
 if (file_exists($path)) {}
 
@@ -341,7 +341,7 @@ if (stream_resolve_include_path($path)) {}
 
 Use `strtr` instead of `str_replace`:
 
-~~~ .php
+~~~ php
 // :(
 echo str_replace('a', 'b', $value);
 echo str_replace('a', "", $value);
@@ -360,13 +360,13 @@ echo strtr($value, [
 
 If you know that a path exists, use `stream_resolve_include_path` to normalize the path instead of `realpath`:
 
-~~~ .php
+~~~ php
 $path = stream_resolve_include_path($path);
 ~~~
 
 If you just want to escape/un-escape HTML, use `htmlspecialchars` and `htmlspecialchars_decode` instead of `htmlentities`:
 
-~~~ .php
+~~~ php
 // :(
 echo '<input value="' . htmlentities($value) . '">';
 
@@ -376,7 +376,7 @@ echo '<input value="' . htmlspecialchars($value) . '">';
 
 Prefers static anonymous function if `$this` context is not used:
 
-~~~ .php
+~~~ php
 $map = static function(array $array, callable $fn) {
     foreach ($array as &$v) {
         $v = $fn($v);
@@ -388,7 +388,7 @@ $map = static function(array $array, callable $fn) {
 
 Do not use `count()` to detect empty array, and `strlen()` to detect empty string. These should be enough:
 
-~~~ .php
+~~~ php
 if (!$array) {}
 if ("" === $string) {}
 ~~~
@@ -397,7 +397,7 @@ if ("" === $string) {}
 
 Prefers pre-increment/decrement over post-increment/decrement; always cache the data length before iteration using `for` loop:
 
-~~~ .php
+~~~ php
 // :(
 for ($i = 0, $j = count($data); $i < $j; $i++) {}
 
@@ -409,7 +409,7 @@ for ($i = 0, $j = count($data); $i < $j; ++$i) {}
 
 Use four `<Space>`s to represent single indent:
 
-~~~ .php
+~~~ php
 function foo(string $bar = 'baz') {
     return $bar ?? 'qux';
 }
@@ -419,7 +419,7 @@ function foo(string $bar = 'baz') {
 
 Use `isset()` sparingly:
 
-~~~ .php
+~~~ php
 // :(
 echo '<' . $m[1] . (isset($m[2]) ? $m[2] : "") . '>';
 
@@ -429,7 +429,7 @@ echo '<' . $m[1] . ($m[2] ?? "") . '>';
 
 Do not use `empty()` to detect empty string. Use `empty()` as a shortcut for `!(isset($var) && $var)`:
 
-~~~ .php
+~~~ php
 $name = $_POST['name'] ?? "";
 
 // :(
@@ -491,11 +491,11 @@ Always think of PHP statements as other kind of HTML markup. They should get the
 
 Always add a `<Space>` around operators:
 
-~~~ .php
+~~~ php
 $value = $a + $b * (1 / ($c - 2));
 ~~~
 
-~~~ .php
+~~~ php
 $value = $a . 'asdf' . $b;
 
 $value .= 'asdf';
@@ -506,7 +506,7 @@ $value .= 'asdf';
 
 Use `echo` or not at all. Always add a semi-colon at the end of declaration, even if you are using the `<?=` syntax:
 
-~~~ .php
+~~~ php
 <h1>
   <?php
 
@@ -520,7 +520,7 @@ Use `echo` or not at all. Always add a semi-colon at the end of declaration, eve
 </h1>
 ~~~
 
-~~~ .php
+~~~ php
 <h1>
   <?= $title; ?>
 </h1>
@@ -530,7 +530,7 @@ Use `echo` or not at all. Always add a semi-colon at the end of declaration, eve
 
 Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
 
-~~~ .php
+~~~ php
 'asdf'
 "asdf's"
 ""
@@ -544,7 +544,7 @@ Only use HEREDOC-style string for templating. E.g. to write a block of CSS and H
 
 Always store HEREDOC string in a variable to overcome [our first home-made PHP minifier bug](https://github.com/mecha-cms/x.minify/issues/1).
 
-~~~ .php
+~~~ php
 // :(
 echo implode("\n", ['<b></b>', <<<HTML
   <div></div>
@@ -562,8 +562,57 @@ echo implode("\n", ['<b></b>', $content]);
 
 Combine all variables with the same predefined value into one line. Sort them alphabetically:
 
-~~~ .php
+~~~ php
 $current = $next = $prev = "";
+~~~
+
+YAML
+----
+
+### Indentation
+
+Use two `<Space>`s to represent single indent:
+
+~~~ yaml
+foo:
+  bar: 1
+  baz: 2
+  qux: 3
+~~~
+
+Do not indent sequence list:
+
+~~~ yaml
+# :(
+foo:
+  - bar
+  - baz
+  - qux
+
+# :)
+foo:
+- bar
+- baz
+- qux
+~~~
+
+### Key-Value Pairs
+
+Enclose values containing special characters in quotation marks:
+
+~~~ yaml
+foo: Bar Baz
+qux: 'foo@bar.baz'
+~~~
+
+### String
+
+Use single quote for non-empty string or for string that contains `"` character, so you don&rsquo;t have to escape. Use double quote for empty string or for string that contains `'` character, so you don&rsquo;t have to escape:
+
+~~~ yaml
+foo:
+  bar: 'http://example.com'
+  baz: ""
 ~~~
 
 _To be continued&hellip;_ 🧠
