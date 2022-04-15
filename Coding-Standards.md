@@ -8,7 +8,7 @@ CSS
 Always use HEX color code to declare a solid color, and RGBA color code to declare a color with opacity. Always use lower-case letter, and use the shortest color code version:
 
 ~~~ .css
-.button {
+button {
   background-color: #b4d455;
   border-color: rgba(255, 255, 0, .5);
   color: #def;
@@ -20,7 +20,7 @@ Always use HEX color code to declare a solid color, and RGBA color code to decla
 Sort declarations alphabetically, unless you want to override the previous declaration:
 
 ~~~ .css
-.button {
+button {
   border: 1px solid #000;
   border-top-width: 0;
   margin-left: 1px;
@@ -33,7 +33,7 @@ Sort declarations alphabetically, unless you want to override the previous decla
 Always remove zero prefix in fractions:
 
 ~~~ .css
-.button {
+button {
   margin: 1.25em;
   padding: .25em .5em;
 }
@@ -68,34 +68,34 @@ Add a `<Space>` after colon:
 Pseudo classes don&rsquo;t have to be in alphabetical order. In common, they will be ordered like this:
 
 ~~~ .css
-.button {}
-.button:focus {}
-.button:hover {}
-.button:active {}
+button {}
+button:focus {}
+button:hover {}
+button:active {}
 ~~~
 
 But you can also order them like this to make sure that focus state will remain as-is when hovered:
 
 ~~~ .css
-.button {}
-.button:hover {}
-.button:focus {}
-.button:active {}
+button {}
+button:hover {}
+button:focus {}
+button:active {}
 ~~~
 
 Be sure to put disabled states at the end, so it will be easier to override other states:
 
 ~~~ .css
-.input {}
-.input:hover {}
-.input:focus {}
-.input:active {}
+input {}
+input:hover {}
+input:focus {}
+input:active {}
 
-.input:valid {}
-.input:invalid {}
+input:valid {}
+input:invalid {}
 
-.input:read-only {}
-.input:disabled {} 
+input:read-only {}
+input:disabled {} 
 ~~~
 
 ### Selector
