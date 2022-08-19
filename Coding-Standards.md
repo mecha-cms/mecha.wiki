@@ -566,6 +566,37 @@ Combine all variables with the same predefined value into one line. Sort them al
 $current = $next = $prev = "";
 ~~~
 
+SQL
+---
+
+### Indentation
+
+Use two `<Space>`s to represent single indent:
+
+~~~ sql
+SELECT
+  *
+FROM
+  "page"
+WHERE
+  "id" = 1
+AND
+  "parent" IS NULL
+;
+~~~
+
+### Key-Value Pairs
+
+Always add a `<Space>` around operators:
+
+~~~ sql
+SELECT "content", "title" FROM "page" WHERE "name" = 'lorem-ipsum';
+~~~
+
+### Variable
+
+_TODO_
+
 YAML
 ----
 
