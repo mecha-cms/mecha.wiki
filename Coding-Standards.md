@@ -83,7 +83,7 @@ Add a `<Space>` after colon:
   body {
     font-size: 80%;
   }
-}
+}f
 ~~~
 
 ### Pseudo Class
@@ -228,7 +228,6 @@ JavaScript
  1. Braces with control statement.
  2. Space after object property colon.
  3. Space before control statement.
- 4. No space before control statement in anonymous function.
 
 ~~~ js
 function aaa() {}
@@ -256,7 +255,7 @@ while (lll) {
     mmm();
 }
 
-const nnn = function() {};
+const nnn = function () {};
 ~~~
 
 ### Comparison
@@ -355,7 +354,6 @@ PHP
  1. Braces with control statement.
  2. Space after property colon.
  3. Space before control statement.
- 4. No space before control statement in anonymous function.
 
 ~~~ php
 function aaa() {}
@@ -383,7 +381,7 @@ while ($lll) {
     mmm();
 }
 
-const nnn = static function() {};
+const nnn = static function () {};
 ~~~
 
 ### Class
@@ -472,7 +470,7 @@ echo '<input value="' . htmlspecialchars($value) . '">';
 Prefers static anonymous function if `$this` context is not used:
 
 ~~~ php
-$map = static function(array $array, callable $fn) {
+$map = static function (array $array, callable $fn) {
     foreach ($array as &$v) {
         $v = $fn($v);
     }
