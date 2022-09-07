@@ -1,4 +1,8 @@
-Mecha mostly contains CSS, HTML, JavaScript, JSON, PHP, and YAML files.
+Mecha mostly contains CSS, HTML, JavaScript, JSON, PHP, and YAML files. Mecha is open-source where anyone can contribute to the code. The purpose of these coding standards is to make the source code appear as if it was written by one person.
+
+The core application will probably be much more restrictive so there&rsquo;s not much you can contribute to it. However, Mecha can be enriched by extensions and layouts which you are free to develop without my intervention.
+
+You will probably have a popular extension and/or layout in the future and it is not impossible that I will also contribute to your code. And when I write the code, it will most likely look like this.
 
 CSS
 ---
