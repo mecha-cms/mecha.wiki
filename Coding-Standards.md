@@ -7,6 +7,25 @@ You will probably have a popular extension and/or layout in the future and it is
 CSS
 ---
 
+**TL;DR:**
+
+ 1. Braces with control statement.
+ 2. Space after property colon.
+ 3. Space before control statement.
+
+~~~ css
+aaa {
+  bbb: ccc;
+  ddd: eee;
+}
+
+@aaa (bbb: ccc) {
+  ddd {
+    eee: fff;
+  }
+}
+~~~
+
 ### Color
 
 Always use HEX color code to declare a solid color, and RGBA color code to declare a color with opacity. Always use lower-case letter, and use the shortest color code version:
@@ -204,6 +223,42 @@ Do not add `/` before `>` in void elements:
 JavaScript
 ----------
 
+**TL;DR:**
+
+ 1. Braces with control statement.
+ 2. Space after object property colon.
+ 3. Space before control statement.
+ 4. No space before control statement in anonymous function.
+
+~~~ js
+function aaa() {}
+
+if (bbb) {
+    ccc();
+} else {
+    ddd();
+}
+
+switch (eee) {
+    case fff:
+    case ggg:
+        hhh();
+    break;
+}
+
+try {
+    iii();
+} catch (jjj) {
+    kkk();
+}
+
+while (lll) {
+    mmm();
+}
+
+const nnn = function() {};
+~~~
+
 ### Comparison
 
 Use [Yoda](https://en.wikipedia.org/wiki/Yoda_conditions) notation in equal/not-equal comparison to quickly detect typos:
@@ -294,6 +349,42 @@ const baz = 2;
 
 PHP
 ---
+
+**TL;DR:**
+
+ 1. Braces with control statement.
+ 2. Space after property colon.
+ 3. Space before control statement.
+ 4. No space before control statement in anonymous function.
+
+~~~ php
+function aaa() {}
+
+if ($bbb) {
+    ccc();
+} else {
+    ddd();
+}
+
+switch ($eee) {
+    case $fff:
+    case $ggg:
+        hhh();
+    break;
+}
+
+try {
+    iii();
+} catch (Throwable $jjj) {
+    kkk();
+}
+
+while ($lll) {
+    mmm();
+}
+
+const nnn = static function() {};
+~~~
 
 ### Class
 
